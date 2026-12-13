@@ -73,10 +73,17 @@
 
   <iframe
     id="app-frame"
-    src="https://script.google.com/macros/s/AKfycbyP8UqJfE0cT2bqDmGVQM2hthZX9esbg-RWCKm52nUETEXgHSQcyqzpKSx3YE6gibog/exec"
+    src="about:blank"
     allow="clipboard-read; clipboard-write"
     allowfullscreen
-    onload="document.getElementById('splash').classList.add('hide')">
+    onload="if(this.src!=='about:blank')document.getElementById('splash').classList.add('hide')">
   </iframe>
+  <script>
+    (function () {
+      var base = "https://script.google.com/macros/s/AKfycbyP8UqJfE0cT2bqDmGVQM2hthZX9esbg-RWCKm52nUETEXgHSQcyqzpKSx3YE6gibog/exec";
+      var q = window.location.search || "";
+      document.getElementById("app-frame").src = base + q;
+    })();
+  </script>
 </body>
 </html>
