@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>โรงเตี๊ยม 客栈 Khun Yuam — POS</title>
+  <meta name="theme-color" content="#B91C1C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="โรงเตี๊ยม">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #FAF3E0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #FFFDF7 0%, #F5E6C8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 10;
+      transition: opacity 0.3s ease;
+    }
+    #splash.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #splash img {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 3px solid #B91C1C;
+      box-shadow: 0 8px 24px rgba(185, 28, 28, 0.22);
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3.5px solid #E5D5B5;
+      border-top-color: #B91C1C;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    iframe {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <img src="icon-192.png" alt="โรงเตี๊ยม Khun Yuam">
+    <div class="spinner"></div>
+    <div style="color:#8B1111;font-weight:600;font-size:15px;">กำลังเปิดระบบโรงเตี๊ยม Khun Yuam...</div>
+  </div>
+
+  <iframe
+    id="app-frame"
+    src="https://script.google.com/macros/s/AKfycbyP8UqJfE0cT2bqDmGVQM2hthZX9esbg-RWCKm52nUETEXgHSQcyqzpKSx3YE6gibog/exec"
+    allow="clipboard-read; clipboard-write"
+    allowfullscreen
+    onload="document.getElementById('splash').classList.add('hide')">
+  </iframe>
+</body>
+</html>
